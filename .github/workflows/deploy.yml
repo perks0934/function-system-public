@@ -1,0 +1,41 @@
+# every push to main builds x-nihil from tools/xnihil, copies it into site/ and publishes site/ to Cloudflare Pages.
+# repository secrets: CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit), CLOUDFLARE_ACCOUNT_ID.
+# repository variable: PAGES_PROJECT, the name of the Pages project (the workflow does nothing without it).
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  pages:
+    if: vars.PAGES_PROJECT != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/xnihil/package-lock.json
+      - name: build x-nihil into site/
+        run: |
+          cd tools/xnihil
+          npm ci
+          npx vite build
+          rm -rf ../../site/x-nihil/assets
+          cp -r dist/* ../../site/x-nihil/
+          cp dist/feed.html ../../site/bestand/index.html
+          cp dist/axbe.html ../../site/axbe/index.html
+      # the secrets are trimmed: a line break pasted with the token makes an invalid header
+      - name: publish site/ to pages
+        run: |
+          export CLOUDFLARE_API_TOKEN="$(printf '%s' "$RAW_TOKEN" | tr -d '\r\n\t ')"
+          export CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$RAW_ACCOUNT" | tr -d '\r\n\t ')"
+          npx --yes wrangler@4 pages deploy site --project-name "$PROJECT" --branch main --commit-dirty=true
+        env:
+          RAW_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RAW_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.PAGES_PROJECT }}

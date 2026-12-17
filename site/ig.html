@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/loadbar.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>instagram · function-system</title>
+<link rel="stylesheet" href="style.css">
+<script>try { var t = localStorage.getItem('fs.theme'); if (t === 'dark' || t === 'light' || t === 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<style>.gw{max-width:520px;margin:18vh auto 0;padding:0 24px;font-size:15px;line-height:1.5}.gw h1{font-size:22px;font-weight:500;margin:0 0 12px}.gw a{color:var(--blue)}</style>
+</head>
+<body>
+<div class="gw"><h1>instagram</h1><p id="msg">connecting…</p></div>
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+  var msg = document.getElementById('msg'), q = new URLSearchParams(location.search);
+  function say(t, back){ msg.textContent = t; if (back){ var a = document.createElement('a'); a.href = '/bestand/'; a.textContent = ' back to bestand'; msg.appendChild(a); } }
+  if (q.get('error')) return say('instagram did not give access (' + (q.get('error_description') || q.get('error_reason') || q.get('error')) + ').', true);
+  if (!q.get('code') || !q.get('state')) return say('nothing to connect here.', true);
+  var CFG = window.FS_CONFIG || {};
+  var sb = window.supabase.createClient(CFG.url, CFG.key, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:false, lock:function(n, t, fn){ return fn(); }}});
+  sb.auth.getSession().then(function(r){
+    if (!r.data || !r.data.session) return say('sign in to function-system first, then connect again from the grid panel in bestand.', true);
+    return sb.functions.invoke('ig', {body:{action:'callback', code:q.get('code'), state:q.get('state')}}).then(function(res){
+      if (res.error){ var c = res.error.context; return (c && c.json ? c.json() : Promise.resolve(null)).then(function(j){ say((j && j.error) || res.error.message, true); }, function(){ say(res.error.message, true); }); }
+      if (res.data && res.data.error) return say(res.data.error, true);
+      say('connected' + (res.data && res.data.username ? ' as @' + res.data.username : '') + '. opening bestand…');
+      try { history.replaceState(null, '', '/ig.html'); } catch (e) {}
+      setTimeout(function(){ location.href = '/bestand/' + (res.data && res.data.feed ? '?f=' + encodeURIComponent(res.data.feed) : ''); }, 900);
+    });
+  }).catch(function(e){ say(String(e && e.message || e), true); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+tests/v20/
+site/x-nihil/assets/
+*.bak
+.DS_Store
+tests/out*.png
+.env

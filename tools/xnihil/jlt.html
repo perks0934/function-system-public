@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/loadbar.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JL–t · function-system</title>
+<link rel="icon" href="/favicon.ico">
+<script src="/config.js"></script>
+<script src="/about.js?v=169"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800&family=Arimo:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;600&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&family=VT323&display=swap">
+<script>try{var t=localStorage.getItem("fs.theme");if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>:root{--bg:#fff;--ink:#0a0a0a;--ink2:#4d4d4d;--mute:#737373;--faint:#a3a3a3;--rule:#e6e6e6;--rule2:#f0f0f0;--blue:#1a2bff;--stage:#f0f0f0;--paper-shadow:#0000001f;--rec:#c42b17;--sans:"ABC Diatype","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--hd:calc(52px + env(safe-area-inset-top,0px));--hb:calc(94px + env(safe-area-inset-top,0px));--lw:252px;--pw:300px;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--ink:#ededed;--ink2:#bdbdbd;--mute:#a3a3a3;--faint:#737373;--rule:#262626;--rule2:#1a1a1a;--blue:#5865ff;--stage:#111;--paper-shadow:#0009;--rec:#ff5b3f;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}}:root[data-theme=dark]{--bg:#000;--ink:#ededed;--ink2:#bdbdbd;--mute:#a3a3a3;--faint:#737373;--rule:#262626;--rule2:#1a1a1a;--blue:#5865ff;--stage:#111;--paper-shadow:#0009;--rec:#ff5b3f;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}:root[data-theme=blue]{--bg:#1a2bff;--ink:#fff;--ink2:#e3e6ff;--mute:#c3c9ff;--faint:#8d97ff;--rule:#ffffff47;--rule2:#ffffff24;--blue:#fff;--stage:#1424e0;--paper-shadow:#00002859;--rec:#ffc4b8;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:13px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}button,select,input,textarea{font:inherit;color:inherit}a{color:var(--ink);text-decoration:none}a:hover{color:var(--blue)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}.top{height:var(--hd);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--rule);background:var(--bg);z-index:31;position:fixed;top:0;left:0;right:0}.top .in{white-space:nowrap;height:52px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));align-items:center;gap:8px 32px;display:flex;overflow-x:auto}.brand{font-size:15px;font-weight:500}.nav{gap:4px 22px;font-size:13px;display:flex}@media (width<=700px){.top .nav{display:none}}.nav a{color:var(--mute);border-bottom:1px solid #0000;padding-bottom:2px}.nav a:hover{color:var(--ink)}.nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}.bar{top:var(--hd);white-space:nowrap;border-bottom:1px solid var(--rule);background:var(--bg);z-index:30;height:42px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));align-items:center;gap:14px;display:flex;position:fixed;left:0;right:0;overflow-x:auto}.bar .t{font-weight:500}.bar .sp{flex:1}.bar button{cursor:pointer;color:var(--mute);background:0 0;border:0;padding:4px 0}.bar button:hover{color:var(--ink)}.bar button[aria-pressed=true],.bar .p{color:var(--blue)}.bar button:disabled{opacity:.4;cursor:default}.bar button.recording{color:var(--rec)}.bar .st{color:var(--faint);font-size:12px;font-family:var(--mono);font-variant-numeric:tabular-nums}.bar input[type=range]{width:180px;min-width:90px;accent-color:var(--blue)}.bar .grp{gap:10px;display:inline-flex}.src{top:var(--hb);width:var(--lw);border-right:1px solid var(--rule);background:var(--bg);z-index:20;position:fixed;bottom:0;left:0;overflow-y:auto}.stage{top:var(--hb);bottom:0;left:var(--lw);right:var(--pw);background:var(--stage);z-index:1;flex-direction:column;align-items:center;padding:28px 24px 40px;display:flex;position:fixed;overflow:auto}.panel{top:var(--hb);width:var(--pw);border-left:1px solid var(--rule);background:var(--bg);z-index:20;position:fixed;bottom:0;right:0;overflow-y:auto}.mon{width:min(100%,calc((100vh - var(--hb) - 130px) * var(--ar,1.3333)));min-width:240px;max-width:100%}.screen{box-shadow:0 1px 14px var(--paper-shadow);background:#000;position:relative}.screen canvas{width:100%;height:auto;aspect-ratio:var(--ar,1.3333);image-rendering:auto;background:#000;max-width:100%;display:block}.screen.pixel canvas{image-rendering:pixelated}.scan{pointer-events:none;background-image:repeating-linear-gradient(#0000 0 50%,#0000004d 50% 100%);background-size:100% calc(100% / var(--fl,288));position:absolute;inset:0}.drop{color:#ededed;background:#000000b8;border:1px dashed #ededed80;justify-content:center;align-items:center;font-size:13px;display:none;position:absolute;inset:0}.screen.drag .drop{display:flex}.ro{font:12px/1.4 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:4px 18px;margin-top:10px;display:flex}.ro .rec{color:var(--rec)}#status{min-height:1.4em;font:12px/1.4 var(--mono);color:var(--ink2);margin:8px 0 0}#fallback{gap:8px;margin-top:10px;display:grid}#fallback p{color:var(--mute);margin:0;font-size:12px}#fallback img,#fallback video{border:1px solid var(--rule);background:#000;max-width:100%}.sec{border-bottom:1px solid var(--rule);padding:12px 16px 14px}.src .sec{padding-left:max(16px,env(safe-area-inset-left,0px))}.panel .sec{padding-right:max(16px,env(safe-area-inset-right,0px))}.sec h3{text-transform:uppercase;letter-spacing:.16em;color:var(--ink2);justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:11px;font-weight:500;display:flex}.sec h3 .x{text-transform:none;letter-spacing:0;color:var(--mute);text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:400;overflow:hidden}.sec .sub{text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:12px 0 4px;font-size:10.5px}.row{grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:24px;margin:5px 0;display:grid}.row>label:first-child{color:var(--mute);line-height:1.2}.row .v,.row .u{font:12px var(--mono);color:var(--mute);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;min-width:3.6em}.row input[type=range]{width:100%;min-width:0;accent-color:var(--blue);margin:0}.row input[type=number]{border:0;border-bottom:1px solid var(--rule);background:0 0;border-radius:0;width:64px;padding:2px 0}.row input[type=text],.row select{background:var(--bg);border:0;border-bottom:1px solid var(--rule);border-radius:0;grid-column:2/-1;width:100%;min-width:0;padding:4px 0}.row input[type=color]{border:1px solid var(--rule);background:0 0;width:34px;height:22px;padding:0}.row.wide{grid-template-columns:minmax(0,1fr)}textarea{resize:vertical;background:var(--bg);border:1px solid var(--rule);width:100%;min-height:72px;font:12px/1.4 var(--mono);white-space:pre;padding:6px}.chk{color:var(--ink2);align-items:center;gap:6px;margin:5px 0;display:flex}.chk input{accent-color:var(--blue);margin:0}.chks{flex-wrap:wrap;gap:2px 16px;display:flex}.hint{color:var(--mute);margin:4px 0 0;font-size:12px}.btn{border:1px solid var(--faint);cursor:pointer;color:var(--ink2);background:0 0;border-radius:3px;margin:0 6px 4px 0;padding:3px 8px;line-height:1.25;display:inline-block}.btn:hover{color:var(--ink);border-color:var(--ink)}.btn[aria-pressed=true],.btn.p{color:var(--blue);border-color:var(--blue)}.btn:disabled{opacity:.4;cursor:default}.btn:disabled:hover{color:var(--ink2);border-color:var(--faint)}.btns{flex-wrap:wrap;display:flex}.seg{margin:0 6px 4px 0;display:inline-flex}.seg .btn{border-radius:0;margin:0}.seg .btn+.btn{margin-left:-1px}.seg .btn:first-child{border-radius:3px 0 0 3px}.seg .btn:last-child{border-radius:0 3px 3px 0}.seg .btn[aria-pressed=true]{z-index:1;position:relative}.layers{margin:6px 0 0}.ly{border-left:2px solid #0000;align-items:center;gap:6px;padding:4px 6px 4px 4px;display:flex}.ly[aria-current=true]{border-left-color:var(--blue);background:var(--rule2)}.ly .pick{cursor:pointer;text-align:left;background:0 0;border:0;flex:1;align-items:center;gap:8px;min-width:0;padding:0;display:flex}.ly canvas{border:1px solid var(--rule);background:#000;flex:none;width:48px;height:36px;display:block}.ly .nm{text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;overflow:hidden}.ly.air .nm{color:var(--blue)}.ly .d{font:11px var(--mono);color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.ly .ac{cursor:pointer;color:var(--mute);background:0 0;border:0;padding:0 2px;line-height:1}.ly .ac:hover{color:var(--ink)}.ly .ac:disabled{opacity:.3;cursor:default}.layers .tr{color:var(--faint);padding:0 0 4px 64px;font-size:11px;display:block}.vh{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}#vidbox{opacity:0;pointer-events:none;width:2px;height:2px;position:absolute;top:0;left:0;overflow:hidden}@media (width<=1100px){:root{--lw:228px;--pw:270px}}@media (width<=900px){body{height:auto;overflow:auto}.top,.bar{position:sticky}.top{top:0}.bar{top:var(--hd)}.src,.stage,.panel{border:0;width:auto;position:static}.stage{padding:16px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px))}.mon{width:100%;min-width:0}.src{border-top:1px solid var(--rule)}.src .sec,.panel .sec{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.bar input[type=range]{width:120px}}.symd{margin:6px 0 2px}.symd summary{cursor:pointer;color:var(--mute);font-size:12px}.syms{grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:2px;margin:6px 0 4px;display:grid}.syms button{border:1px solid var(--rule);height:26px;color:var(--ink2);cursor:pointer;background:0 0;border-radius:2px;padding:0;font:15px/1 "Noto Sans Symbols 2",Noto Sans Symbols,sans-serif}.syms button:hover{color:var(--ink);border-color:var(--ink)}.bar input.nm{border:0;border-bottom:1px solid var(--rule);color:var(--ink);background:0 0;width:180px;min-width:90px;padding:3px 0}.bar input.nm:focus{border-bottom-color:var(--blue);outline:none}.bar select{background:var(--bg);border:0;border-bottom:1px solid var(--rule);color:var(--ink2);cursor:pointer;padding:3px 0}.bar a{color:var(--mute)}.bar a:hover{color:var(--ink)}.bar #bst{color:var(--faint);font-size:12px;font-family:var(--mono)}</style>
+  <script type="module" crossorigin src="./assets/jlt.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/">function-system</a><nav class="nav" aria-label="function-system"><a href="/#today">today</a><a href="/#docs">docs</a><a href="/#tools" aria-current="page">tools</a><a href="/#people">people</a><a href="/#talk">talk</a></nav></div></header>
+
+<div class="bar">
+  <a href="/#tools">&larr; tools</a>
+  <span class="t" data-about="jlt" role="button" tabindex="0" title="about JL–t">JL–t</span>
+  <button type="button" class="newf" data-new="jlt" title="a new JL–t file">new</button>
+  <input id="b-name" class="nm" aria-label="name of the piece" title="name of the piece (also the name of exported files)">
+  <select id="b-std" title="format"></select>
+  <button type="button" id="tplay">pause</button>
+  <button type="button" id="tstart">start</button>
+  <input type="range" id="tpos" min="0" max="149" step="1" value="0" aria-label="position in the programme">
+  <span class="st" id="ttc">00:00:00:00 / 00:00:06:00</span>
+  <span class="sp"></span>
+  <span id="bst"></span>
+  <button type="button" id="png">save png</button>
+  <button type="button" id="rec" class="p">export video</button>
+</div>
+
+<main class="stage" aria-label="monitor">
+  <div class="mon">
+    <div class="screen pixel" id="screen">
+      <div style="position:relative">
+        <canvas id="out" width="720" height="576" aria-label="preview of the output signal"></canvas>
+        <div class="scan" id="scan" hidden></div>
+      </div>
+      <div class="drop">drop images or videos here</div>
+    </div>
+    <div class="ro">
+      <span id="ro-std">pal 720×576 · 25 fps</span>
+      <span id="ro-src">1/1 test frame</span>
+      <span id="ro-ms">0 ms per frame</span>
+      <span id="ro-rec" class="rec" hidden>● rec</span>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="fallback" hidden></div>
+  </div>
+</main>
+
+<aside class="src" aria-label="sources">
+  <div class="sec">
+    <h3>sources <span class="x" id="proginfo"></span></h3>
+    <div class="btns">
+      <button class="btn p" type="button" id="pick">+ images or video</button>
+      <input type="file" id="file" accept="image/*,video/*" multiple class="vh" tabindex="-1" aria-hidden="true">
+      <button class="btn" type="button" data-add="synth">test frame</button>
+      <button class="btn" type="button" data-add="bars">ebu bars</button>
+      <button class="btn" type="button" data-add="black">black</button>
+      <button class="btn" type="button" data-add="solid">solid colour</button>
+    </div>
+    <div class="layers" id="clips"></div>
+  </div>
+  <div class="sec" id="clipEd">
+    <h3>selected source <span class="x" id="ceName"></span></h3>
+    <div class="row"><label for="ce-dur">length</label><input type="number" id="ce-dur" min="0.2" step="0.1"><span class="u">s</span></div>
+    <div class="row" id="ceColRow"><label for="ce-col">colour</label><input type="color" id="ce-col"></div>
+    <div class="row" id="ceTrRow"><label for="ce-tr">then</label><select id="ce-tr"></select></div>
+    <div class="row" id="ceTdRow"><label for="ce-td">over</label><input type="number" id="ce-td" min="0" step="0.1"><span class="u">s</span></div>
+    <p class="hint" id="ceEnd">last source: the programme ends here.</p>
+  </div>
+  <div class="sec">
+    <h3>pictures</h3>
+    <div class="row"><label for="fit">framing</label>
+      <select id="fit" data-bind="src.fit">
+        <option value="cover">fill the frame</option>
+        <option value="contain">fit inside the frame</option>
+        <option value="stretch">stretch to the frame</option>
+      </select>
+    </div>
+    <div class="row"><label for="gens">copy generations</label><input type="range" id="gens" data-bind="src.gens" min="0" max="4" step="1"><span class="v"></span></div>
+    <div class="sub">wipes</div>
+    <div class="row"><label for="w-bord">border</label><input type="range" id="w-bord" data-bind="src.wbord" min="0" max="16" step="1" data-fmt="px"><span class="v"></span></div>
+    <div class="row"><label for="w-col">border colour</label><input type="color" id="w-col" data-bind="src.wcol"></div>
+    <div class="row"><label for="w-soft">softness</label><input type="range" id="w-soft" data-bind="src.wsoft" min="0" max="24" step="1" data-fmt="px"><span class="v"></span></div>
+  </div>
+</aside>
+
+<aside class="panel" aria-label="settings">
+  <div class="sec">
+    <h3>presets</h3>
+    <div class="btns" id="presets"></div>
+  </div>
+
+  <div class="sec">
+    <h3>text <span class="x"><span class="seg" id="tabs" role="group" aria-label="text layers"></span></span></h3>
+    <div class="btns"><button class="btn" type="button" id="addLayer">+ layer</button><button class="btn" type="button" id="delLayer">remove layer</button></div>
+    <div class="row"><label for="l-kind">layer</label><select id="l-kind" data-lbind="kind"><option value="text">text</option><option value="wall">wallpaper of its symbols</option></select></div>
+    <div class="row wide"><label class="vh" for="l-text">text</label><textarea id="l-text" data-lbind="text" rows="3" spellcheck="false"></textarea></div>
+    <details class="symd" open><summary>symbols</summary><div class="syms" id="syms"></div></details>
+    <div class="row"><label for="l-fill">colour</label><input type="color" id="l-fill" data-lbind="fill"></div>
+    <div class="row"><label for="l-font">font</label>
+      <select id="l-font" data-lbind="font">
+        <option value="helv">helvetica (system, else arimo)</option>
+        <option value="arimo">arimo (arial metrics)</option>
+        <option value="archivo">archivo (black grotesque)</option>
+        <option value="jost">jost (geometric)</option>
+        <option value="vt323">vt323 (primitive grid)</option>
+        <option value="sym">symbols only (noto)</option>
+        <option value="custom">an installed font…</option>
+      </select>
+    </div>
+    <div class="row" id="customRow"><label for="l-custom">font name</label><input type="text" id="l-custom" data-lbind="custom" placeholder="univers, antique olive"></div>
+    <div class="row"><label for="l-weight">weight</label>
+      <select id="l-weight" data-lbind="weight">
+        <option value="400">regular</option>
+        <option value="700">bold</option>
+        <option value="800">extra bold</option>
+      </select>
+    </div>
+    <div class="chks">
+      <label class="chk"><input type="checkbox" id="l-upper" data-lbind="upper">all caps</label>
+      <label class="chk"><input type="checkbox" id="l-acc" data-lbind="accents">detached accents on capitals</label>
+    </div>
+    <div class="row"><label for="l-size">size</label><input type="range" id="l-size" data-lbind="size" min="10" max="180" step="1" data-fmt="px"><span class="v"></span></div>
+    <div class="row"><label for="l-sx">width</label><input type="range" id="l-sx" data-lbind="sx" min="0.25" max="3" step="0.01" data-fmt="pct"><span class="v"></span></div>
+    <div class="row"><label for="l-sy">height</label><input type="range" id="l-sy" data-lbind="sy" min="0.25" max="3" step="0.01" data-fmt="pct"><span class="v"></span></div>
+    <div class="btns"><button class="btn" type="button" id="resetScale">original proportions</button></div>
+    <div class="row" data-textonly><label for="l-align">align</label>
+      <select id="l-align" data-lbind="align">
+        <option value="left">left</option>
+        <option value="center">centre</option>
+        <option value="right">right</option>
+      </select>
+    </div>
+    <div class="row"><label for="l-x">across</label><input type="range" id="l-x" data-lbind="x" min="0" max="1" step="0.005" data-fmt="pct"><span class="v"></span></div>
+    <div class="row"><label for="l-y">down</label><input type="range" id="l-y" data-lbind="y" min="0" max="1.2" step="0.005" data-fmt="pct"><span class="v"></span></div>
+    <div class="row" data-textonly><label for="l-lh">leading</label><input type="range" id="l-lh" data-lbind="lh" min="0.7" max="2.2" step="0.01" data-fmt="x2"><span class="v"></span></div>
+    <div class="row" data-textonly><label for="l-track">tracking</label><input type="range" id="l-track" data-lbind="track" min="-4" max="24" step="0.5" data-fmt="px"><span class="v"></span></div>
+    <div class="row" data-textonly><label for="l-word">word space</label><input type="range" id="l-word" data-lbind="word" min="0.5" max="6" step="0.1" data-fmt="x1"><span class="v"></span></div>
+  </div>
+
+  <div class="sec" id="wallSec" hidden>
+    <h3>wallpaper</h3>
+    <div class="row"><label for="l-pat">pattern</label><select id="l-pat" data-lbind="pat"><option value="grid">grid</option><option value="brick">brick: every other row moved by half</option><option value="cols">every other column moved by half</option></select></div>
+    <div class="row"><label for="l-gx">spacing across</label><input type="range" id="l-gx" data-lbind="gx" min="0.8" max="6" step="0.05" data-fmt="x2"><span class="v"></span></div>
+    <div class="row"><label for="l-gy">spacing down</label><input type="range" id="l-gy" data-lbind="gy" min="0.8" max="6" step="0.05" data-fmt="x2"><span class="v"></span></div>
+    <div class="row"><label for="l-drift">motion</label>
+      <select id="l-drift" data-lbind="drift">
+        <option value="none">still</option>
+        <option value="left">drift left</option>
+        <option value="right">drift right</option>
+        <option value="up">drift up</option>
+        <option value="down">drift down</option>
+        <option value="diag">diagonal, down to the right</option>
+        <option value="diag2">diagonal, down to the left</option>
+        <option value="rows">rows in opposite directions</option>
+        <option value="cols">columns in opposite directions</option>
+        <option value="wave">rows swaying</option>
+      </select>
+    </div>
+    <div class="row"><label for="l-wspeed">speed</label><input type="range" id="l-wspeed" data-lbind="speed" min="0" max="400" step="1" data-fmt="pxs"><span class="v"></span></div>
+    <div class="row"><label for="l-seq">order</label><select id="l-seq" data-lbind="seq"><option value="cycle">in turn</option><option value="rows">one symbol per row</option><option value="random">at random</option></select></div>
+  </div>
+
+  <div class="sec">
+    <h3>timing</h3>
+    <div class="row"><label for="l-tin">in at</label><input type="number" id="l-tin" data-lbind="tIn" min="0" step="0.1"><span class="u">s</span></div>
+    <div class="row"><label for="l-tdur">stays for</label><input type="number" id="l-tdur" data-lbind="tDur" min="0" step="0.1"><span class="u">s</span></div>
+    <div class="row"><label for="l-intype">in</label>
+      <select id="l-intype" data-lbind="inType">
+        <option value="cut">cut</option>
+        <option value="mix">fade</option>
+        <option value="wipeR">wipe from left</option>
+        <option value="wipeD">wipe from top</option>
+        <option value="center">open from centre</option>
+        <option value="type">letter by letter</option>
+        <option value="flash">flash</option>
+        <option value="slideU">from below</option>
+        <option value="slideL">from right</option>
+        <option value="zoom">grow</option>
+      </select>
+    </div>
+    <div class="row" id="inDurRow"><label for="l-indur">in over</label><input type="range" id="l-indur" data-lbind="inDur" min="0.04" max="4" step="0.04" data-fmt="s"><span class="v"></span></div>
+    <div class="row"><label for="l-outtype">out</label>
+      <select id="l-outtype" data-lbind="outType">
+        <option value="cut">cut</option>
+        <option value="mix">fade</option>
+        <option value="wipeR">wipe to right</option>
+        <option value="wipeD">wipe down</option>
+        <option value="center">close to centre</option>
+        <option value="type">erase letter by letter</option>
+        <option value="flash">flash</option>
+        <option value="slideU">upwards</option>
+        <option value="slideL">to the left</option>
+        <option value="zoom">shrink</option>
+      </select>
+    </div>
+    <div class="row" id="outDurRow"><label for="l-outdur">out over</label><input type="range" id="l-outdur" data-lbind="outDur" min="0.04" max="4" step="0.04" data-fmt="s"><span class="v"></span></div>
+    <div class="row" data-textonly><label for="l-move">motion</label>
+      <select id="l-move" data-lbind="move">
+        <option value="none">still</option>
+        <option value="roll">roll up</option>
+        <option value="crawl">crawl left</option>
+        <option value="bounce">bounce, as a screensaver</option>
+        <option value="float">float</option>
+        <option value="fall">fall from the top, again and again</option>
+        <option value="fly">fly across, again and again</option>
+      </select>
+    </div>
+    <div class="row" id="speedRow"><label for="l-speed">speed</label><input type="range" id="l-speed" data-lbind="speed" min="5" max="400" step="1" data-fmt="pxs"><span class="v"></span></div>
+    <label class="chk"><input type="checkbox" id="l-blink" data-lbind="blink">blink while on screen</label>
+    <div class="row" id="blinkRow"><label for="l-blinkper">period</label><input type="range" id="l-blinkper" data-lbind="blinkPer" min="1" max="50" step="1" data-fmt="fr"><span class="v"></span></div>
+  </div>
+
+  <div class="sec">
+    <h3>character generator</h3>
+    <div class="row"><label for="cg-res">grid</label><input type="range" id="cg-res" data-bind="cg.res" min="0.2" max="1" step="0.01" data-fmt="pct"><span class="v"></span></div>
+    <div class="row"><label for="cg-aa">anti-aliasing</label>
+      <select id="cg-aa" data-bind="cg.aa">
+        <option value="none">none</option>
+        <option value="levels">four levels</option>
+        <option value="full">full</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>key</h3>
+    <div class="row"><label for="l-op">mix</label><input type="range" id="l-op" data-lbind="op" min="0" max="1" step="0.01" data-fmt="pct"><span class="v"></span></div>
+    <div class="row"><label for="l-mode">edge</label>
+      <select id="l-mode" data-lbind="mode">
+        <option value="none">none</option>
+        <option value="border">border</option>
+        <option value="shadow">drop shadow</option>
+        <option value="bordershadow">border and shadow</option>
+        <option value="outline">outline only</option>
+        <option value="extrude">extrusion</option>
+      </select>
+    </div>
+    <div class="row" data-edge-color><label for="l-edge">edge colour</label><input type="color" id="l-edge" data-lbind="edge"></div>
+    <div class="row" data-thick><label for="l-thick" id="thickLab">thickness</label><input type="range" id="l-thick" data-lbind="thick" min="1" max="12" step="0.5" data-fmt="px"><span class="v"></span></div>
+    <div class="row" data-shadow><label for="l-dx" id="dxLab">shadow x</label><input type="range" id="l-dx" data-lbind="dx" min="-10" max="10" step="1" data-fmt="px"><span class="v"></span></div>
+    <div class="row" data-shadow><label for="l-dy" id="dyLab">shadow y</label><input type="range" id="l-dy" data-lbind="dy" min="-10" max="10" step="1" data-fmt="px"><span class="v"></span></div>
+    <div class="row"><label for="l-glow">glow</label><input type="range" id="l-glow" data-lbind="glow" min="0" max="16" step="0.5" data-fmt="px"><span class="v"></span></div>
+    <div class="row"><label for="cg-soft">key softness</label><input type="range" id="cg-soft" data-bind="cg.soft" min="0" max="3" step="0.1" data-fmt="px1"><span class="v"></span></div>
+  </div>
+
+  <div class="sec">
+    <h3>signal <button class="btn" type="button" id="clean" style="margin:0">clean signal</button></h3>
+    <div class="row"><label for="o-comp">composite</label><input type="range" id="o-comp" data-bind="out.composite" min="0" max="1" step="0.01" data-fmt="pct"><span class="v"></span></div>
+    <div class="row"><label for="o-luma">luma band</label><input type="range" id="o-luma" data-bind="out.lumaBW" min="0" max="4" step="0.1" data-fmt="px1"><span class="v"></span></div>
+    <div class="row"><label for="o-peak">vcr sharpening</label><input type="range" id="o-peak" data-bind="out.peaking" min="0" max="2" step="0.05" data-fmt="x2"><span class="v"></span></div>
+    <div class="row"><label for="o-chroma">chroma band</label><input type="range" id="o-chroma" data-bind="out.chromaBW" min="0" max="12" step="0.5" data-fmt="px1"><span class="v"></span></div>
+    <div class="row"><label for="o-delay">chroma delay</label><input type="range" id="o-delay" data-bind="out.delay" min="-4" max="6" step="0.5" data-fmt="px1"><span class="v"></span></div>
+    <div class="row"><label for="o-sat">saturation</label><input type="range" id="o-sat" data-bind="out.sat" min="0" max="2" step="0.01" data-fmt="pct"><span class="v"></span></div>
+    <div class="row"><label for="o-noise">noise</label><input type="range" id="o-noise" data-bind="out.noise" min="0" max="0.12" step="0.002" data-fmt="pct1"><span class="v"></span></div>
+    <div class="row"><label for="o-cnoise">chroma noise</label><input type="range" id="o-cnoise" data-bind="out.cnoise" min="0" max="0.12" step="0.002" data-fmt="pct1"><span class="v"></span></div>
+    <div class="row"><label for="o-jit">jitter</label><input type="range" id="o-jit" data-bind="out.jitter" min="0" max="3" step="0.05" data-fmt="px1"><span class="v"></span></div>
+    <div class="row"><label for="o-fields">fields</label>
+      <select id="o-fields" data-bind="out.fields">
+        <option value="progressive">whole frame</option>
+        <option value="interlaced">interlaced</option>
+        <option value="single">single field, doubled</option>
+      </select>
+    </div>
+    <label class="chk"><input type="checkbox" id="o-head" data-bind="out.head">head switching noise at the bottom</label>
+  </div>
+
+  <div class="sec">
+    <h3>monitor</h3>
+    <div class="row"><label for="m-scale">scaling</label>
+      <select id="m-scale" data-bind="mon.scale">
+        <option value="pixel">sharp pixels</option>
+        <option value="smooth">smooth</option>
+      </select>
+    </div>
+    <div class="chks">
+      <label class="chk"><input type="checkbox" id="m-scan" data-bind="mon.scan">scanlines (preview only)</label>
+      <label class="chk"><input type="checkbox" id="m-live" data-bind="mon.live">moving noise</label>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>export</h3>
+    <div class="row"><label for="m-exp">size</label>
+      <select id="m-exp" data-bind="mon.exp">
+        <option value="sd">720×576 anamorphic</option>
+        <option value="sq">768×576 square pixels</option>
+        <option value="2x">1536×1152 double</option>
+        <option value="hd">1440×1080 for an hd timeline</option>
+      </select>
+    </div>
+    <div class="row"><label for="m-vfmt">video</label>
+      <select id="m-vfmt" data-bind="mon.vfmt">
+        <option value="mp4">mp4 (h.264)</option>
+        <option value="webm">webm</option>
+      </select>
+    </div>
+  </div>
+</aside>
+<div id="vidbox"></div>
+</body>
+</html>
